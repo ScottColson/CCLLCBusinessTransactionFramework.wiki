@@ -16,10 +16,9 @@ Several years ago I was fortunate to get hired as the CRM Architect for a comple
 
 **Logic Evaluators**. Logic evaluators are used to interact with the CDS system or other systems used by the overall system to make simple true/false decisions that are used to validate requirements or follow conditional branches within a process. Evaluators use a deferred implementation model where metadata stored in the BTF _Evaluator Type_ entity is used to identify and activate code contained directly or indirectly in CDS plugins to complete the operation. This allows the creation of new types of evaluators as needed. The BTF includes implementations for the following evaluation types:
 
-* Query Match - this evaluator type executes a defined FetchXml query and validates that the current data capture record would be found with that query. It provides a generic way of testing field values of the data capture record and the related customer. It also makes it possible to test for the existence of records of a certain type related to the customer.
+* Data Record Query Match - executes a defined FetchXml query against the data capture entity type and validates that the current data capture record would be found with that query. This provides a generic way of testing field values of the data capture record or the related customer. It also makes it possible to test for the existence of records of a certain type related to the customer.
 
 * Data Record Action - this evaluator type executes a CDS Action process bound to the data capture entity where the Action returns a Boolean value. Since a CDS Action can do almost anything, this particular evaluator type can cover many situations.
-
 
 ### Deployment Modules
 
