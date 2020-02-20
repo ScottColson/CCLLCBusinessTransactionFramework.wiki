@@ -10,7 +10,7 @@ This framework consists of the following modules that provide layers of function
 
 - The **Revenue Module** provides the functionality and data storage related to tracking revenue generation including defining fees, capturing payment, and providing a journal of financial activity in the system. 
 
-- The Documents Module contains functionality to create, capture, and store documents in the system. These are documents specific to a business process and by no means in the functionality intended to replace a document management system.
+- The **Documents Module** contains functionality to create, capture, and store documents in the system. These are documents specific to a business process and by no means in the functionality intended to replace a document management system.
 
 - The **Process Module** provides the functionality to define and carry out a process to complete a transaction (aka a unit of work) in the system. Processes provide execute a combination of steps that include user interaction and data capture, conditional branching and various function specific tasks. The most important part about these steps is that they are extensible.
 
