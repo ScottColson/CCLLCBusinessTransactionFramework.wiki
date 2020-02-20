@@ -26,22 +26,21 @@ Transactions for the hub of any process built in the BTF. More detail about the 
 
 WorkSessions are used to collect information about an Agents current session in the system and also control the ability to initiate new processes for a customer based on the Agents assigned roles as well as any limits applied to the Agent regarding particular Customers or Customer Classes.
 
-Logic Evaluators are a class of components created to run in the BTF that use data directly or indirectly available to a BTF process to make a logical decision. These evaluators are examples of a deferred implementation component that relies on activation of a code class by name using .NET Reflection.
-
-rely on the concept of activating a specific code object 
-
-The Platform module provides the code base those components use to 
-
-
-Deferred Implementation is a key concept of the BTF that allows the creation of new types of process steps and new types of Logic Evaluators. 
-
-DeferredActivator
+Logic Evaluators are a class of components created to run in the BTF that use data directly or indirectly available to a BTF process to make a logical decision. These evaluators are examples of a deferred implementation component that relies on activation of a code class by name using .NET Reflection. The platform module provides a means to store meta data about specific evaluator types as well as the ability to activate one of these evaluators when needed. 
 
 
 
-ParameterSerializer
+The Platform module provides the necessary code base to support deferred implementation. This code base includes the following components:
 
-SerializedParameters
+- The Deferred Implementation interface used to facilitate the activation of any deferred implementation component.
+
+- A Deferred Activator interface and concrete implementation that uses .NET Reflection to find and then activate a particular class within an assembly. Because the deferred activator is used within a CDS plugin, the assembly is either the assembly that contains the plugin code or an assembly that has been merged into the CDS plugin assembly using ILMerge.
+
+- The SerializedParameters interface that facilitates passing coded parameters in through an CDS entity that stores the metadata of a deferred implementation component. 
+
+- A ParameterSerializer interface and concrete implementation based on the System.Runtime.Serialization.JSON module to manage simple JSON dictionary objects.
+
+
 
 
 
