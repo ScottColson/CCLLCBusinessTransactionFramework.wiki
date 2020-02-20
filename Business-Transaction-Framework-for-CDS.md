@@ -1,6 +1,6 @@
 The Business Transaction Framework for CDS (BTF for short) is starting point to build complex business processes on top of the Microsoft PowerApps and the CDS platform. 
 
-Several years ago I was fortunate to get hired on as the CRM Architect for a complex Dynamics 365 CRM implementation that would be used by a Department of Motor Vehicles to issue and manage drivers licenses and vehicle registrations. This project is based on rethinking some aspects of that system to make it more generic and more extensible. I've created this as a starting point for what I hope will be my next project. 
+Several years ago I was fortunate to get hired as the CRM Architect for a complex Dynamics 365 CRM implementation that would be used by a Department of Motor Vehicles to issue and manage drivers licenses and vehicle registrations. This project is based on rethinking some aspects of that system to make it more generic and more extensible. I've created this as a starting point for what I hope will be my next project. 
 
 ### Architectural Frame
 
