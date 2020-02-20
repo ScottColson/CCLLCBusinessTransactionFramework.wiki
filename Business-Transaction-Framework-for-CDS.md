@@ -2,9 +2,28 @@ The Business Transaction Framework for CDS (BTF for short) is starting point to 
 
 Several years ago I was fortunate to get hired as the CRM Architect for a complex Dynamics 365 CRM implementation that would be used by a Department of Motor Vehicles to issue and manage drivers licenses and vehicle registrations. This project is based on rethinking some aspects of that system to make it more generic and more extensible. I've created this as a starting point for what I hope will be my next project. 
 
-### Architectural Frame
+### Key Concepts
 
-This framework consists of the following modules that provide layers of functionality that stack to provide an overall framework that can be used to create business specific solutions:
+**Business Transactions**. A unit of work completed by an Agent on behalf of a customer. Business transactions have the following characteristics:
+
+* A definite beginning and end state. 
+* A customer that receives the benefit of completing the transaction.
+* A starting context based on what existing record the transaction started from.
+* A defined process consisting of multiple steps that move the transaction from the beginning to the end.
+* Requirements that must be met to complete the transaction. Requirements are automatically evaluated as part of completing the process and can optionally block progress within the process until a requirement is met.
+* Fees that must be paid by the customer to complete the transaction.
+* A data capture record linked to the transaction that is used to capture process specific data and provide the user experience.
+
+**Logic Evaluators**. Logic evaluators are used to interact with the CDS system or other systems used by the overall system to make simple true/false decisions that are used to validate requirements or follow conditional branches within a process. Evaluators use a deferred implementation model where metadata stored in the BTF _Evaluator Type_ entity is used to identify and activate code contained directly or indirectly in CDS plugins to complete the operation. This allows the creation of new types of evaluators as needed. The BTF includes implementations for the following evaluation types:
+
+* Query Match - this evaluator type executes a defined FetchXml query and validates that the current data capture record would be found with that query. It provides a generic way of testing field values of the data capture record and the related customer. It also makes it possible to test for the existence of records of a certain type related to the customer.
+
+* Data Record Action - this evaluator type executes a CDS Action process bound to the data capture entity where the Action returns a Boolean value. Since a CDS Action can do almost anything, this particular evaluator type can cover many situations.
+
+
+### Deployment Modules
+
+The system consists of the following modules that provide layers of functionality that stack to provide an overall framework that can be used to create business specific solutions:
 
 - The **Platform Module** provides code interfaces and related data structures to manage users, channels, roles etc. as well as some key components that support deferred implementation of coded components that rely on meta data stored in the BTF system.
 
