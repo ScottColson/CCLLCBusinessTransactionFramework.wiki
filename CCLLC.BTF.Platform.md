@@ -24,27 +24,22 @@ Data-Of-Record is a broad classification of record types in the system that are 
 
 Transactions for the hub of any process built in the BTF. More detail about the function of transactions is available in the [[CCLLC.BTF.Process]] section.
 
-WorkSession
+WorkSessions are used to collect information about an Agents current session in the system and also control the ability to initiate new processes for a customer based on the Agents assigned roles as well as any limits applied to the Agent regarding particular Customers or Customer Classes.
+
+Logic Evaluators are a class of components created to run in the BTF that use data directly or indirectly available to a BTF process to make a logical decision. These evaluators are examples of a deferred implementation component that relies on activation of a code class by name using .NET Reflection.
+
+rely on the concept of activating a specific code object 
+
+The Platform module provides the code base those components use to 
 
 
-
+Deferred Implementation is a key concept of the BTF that allows the creation of new types of process steps and new types of Logic Evaluators. 
 
 DeferredActivator
 
-DeferredImplementation
-
-
-
-LogicEvaluator
 
 
 ParameterSerializer
-
-
-
-
-
-
 
 SerializedParameters
 
